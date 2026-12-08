@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Почини — ремонт вещей с доставкой</title>
+<meta name="description" content="Ремонт телефонов, обуви, техники, мебели и других вещей. Курьер заберёт и привезёт обратно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#FAF8F4;--card:#FFFFFF;--text:#1D1D1B;--muted:#6B6B66;--line:#E8E4DC;--main:#1F6F5C;--main-dark:#165244;--soft:#E4F1EC;--sun:#E9A21F;--sun-soft:#FDF1D8;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
+.logo i{color:var(--main);font-size:26px}
+.links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:14px;font:inherit;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn i{font-size:20px}
+.btn-main{background:var(--main);color:#fff}
+.btn-main:hover{background:var(--main-dark)}
+.btn-light{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px}
+.btn-wa{background:#1FAF5A;color:#fff;width:100%}
+.btn-tg{background:#2A9DD8;color:#fff;width:100%}
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--sun-soft);color:#8A5A00;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+h1 span{color:var(--main)}
+.lead{font-size:18px;color:var(--muted);margin-bottom:28px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust i{color:var(--main);font-size:18px}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.hc-row{display:flex;align-items:center;gap:10px;padding:9px 0;color:var(--muted);font-size:15px}
+.hc-row i{font-size:20px}
+.hc-row.done{color:var(--text)}
+.hc-row.done i{color:var(--main)}
+.hc-row.now{color:var(--text);font-weight:700}
+.hc-row.now i{color:var(--sun)}
+.hc-chat{margin-top:16px;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--muted)}
+section{padding:56px 0}
+h2{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:32px;font-size:17px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;transition:border-color .2s,transform .2s;text-align:left;font:inherit;color:inherit}
+.cat:hover{border-color:var(--main);transform:translateY(-2px)}
+.cat i{font-size:28px;color:var(--main);display:block;margin-bottom:10px}
+.cat b{display:block;font-size:15px;font-weight:700}
+.cat small{color:var(--muted);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step,.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.num{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--main);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3,.feat h3{font-size:17px;margin-bottom:6px}
+.step p,.feat p{color:var(--muted);font-size:15px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px}
+label,.lbl{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--soft)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.way{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--bg);font:inherit;color:inherit;text-align:left}
+.way.on{border-color:var(--main);background:var(--soft)}
+.way i{font-size:22px;color:var(--main)}
+.way b{display:block;font-size:14px;margin-top:4px}
+.way small{color:var(--muted);font-size:12px}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--main)}
+.err{color:#B42318;font-size:13px;min-height:18px;margin-top:4px}
+.summary{background:var(--soft);border-radius:20px;padding:24px;align-self:start;position:sticky;top:88px}
+.price{font-size:32px;font-weight:800;color:var(--main);margin:4px 0 12px}
+.row{display:flex;justify-content:space-between;font-size:15px;padding:7px 0;border-bottom:1px dashed #C3DBD2}
+.send{display:grid;gap:10px;margin-top:20px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat i{font-size:26px;color:var(--main);background:var(--soft);width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.masters{background:var(--main);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.masters p{color:#D5EAE2;max-width:540px}
+.masters .btn{background:#fff;color:var(--main)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:24px;color:var(--main);line-height:1}
+details[open] summary::after{content:'−'}
+details p{color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--text);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;transition:transform .3s;z-index:20;max-width:90%}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.hero-grid,.order{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.steps,.features{grid-template-columns:1fr 1fr}.links{display:none}h1{font-size:38px}.summary{position:static}}
+@media(max-width:560px){.steps,.features,.ways{grid-template-columns:1fr}h2{font-size:28px}.order{padding:20px}.masters{padding:28px}section{padding:40px 0}.hero{padding:32px 0}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a href="#" class="logo"><i class="ti ti-tool" aria-hidden="true"></i>Почини</a>
+  <nav class="links"><a href="#services">Что чиним</a><a href="#how">Как это работает</a><a href="#order">Цены</a><a href="#faq">Вопросы</a></nav>
+  <a href="#order" class="btn btn-main btn-sm">Оставить заявку</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="tag"><i class="ti ti-map-pin" aria-hidden="true"></i><span class="city"></span></div>
+    <h1>Сломалось? <span>Починим</span> и привезём обратно</h1>
+    <p class="lead">Телефоны, обувь, техника, мебель и многое другое. Курьер заберёт вещь из дома, мастер починит, а платишь ты только после ремонта.</p>
+    <div class="cta">
+      <a href="#order" class="btn btn-main"><i class="ti ti-tool" aria-hidden="true"></i>Оставить заявку</a>
+      <a href="#how" class="btn btn-light">Как это работает</a>
+    </div>
+    <div class="trust">
+      <span><i class="ti ti-truck-delivery" aria-hidden="true"></i>Заберём и привезём</span>
+      <span><i class="ti ti-shield-check" aria-hidden="true"></i>Гарантия на ремонт</span>
+      <span><i class="ti ti-wallet" aria-hidden="true"></i>Оплата после ремонта</span>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div style="font-size:13px;color:var(--muted)">Так выглядит твой заказ</div>
+    <div style="font-weight:800;font-size:18px;margin:4px 0 12px">Телефон: треснул экран</div>
+    <div class="hc-row done"><i class="ti ti-circle-check" aria-hidden="true"></i>Курьер забрал телефон</div>
+    <div class="hc-row done"><i class="ti ti-circle-check" aria-hidden="true"></i>Мастер назвал точную цену</div>
+    <div class="hc-row now"><i class="ti ti-progress" aria-hidden="true"></i>Идёт ремонт</div>
+    <div class="hc-row"><i class="ti ti-circle" aria-hidden="true"></i>Везём обратно</div>
+    <div class="hc-chat">Мастер: экран заменил, сейчас всё проверю и отдам курьеру.</div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Что чиним</h2>
+  <p class="sub">Нажми на категорию, и мы сразу посчитаем примерную цену.</p>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>Как это работает</h2>
+  <p class="sub">Четыре простых шага, и никуда не нужно ехать.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Оставь заявку</h3><p>Опиши поломку на сайте и пришли фото в WhatsApp или Telegram.</p></div>
+    <div class="step"><div class="num">2</div><h3>Узнай цену</h3><p>Мастер посмотрит и назовёт точную цену до начала ремонта.</p></div>
+    <div class="step"><div class="num">3</div><h3>Отдай курьеру</h3><p>Курьер заберёт вещь, или мастер приедет к тебе домой.</p></div>
+    <div class="step"><div class="num">4</div><h3>Получи и проверь</h3><p>Проверь работу, заплати и получи гарантию.</p></div>
+  </div>
+</div></section>
+
+<section id="order"><div class="wrap">
+  <h2>Оставить заявку</h2>
+  <p class="sub">Займёт минуту. Мы ответим и назовём точную цену.</p>
+  <div class="order">
+    <form id="form" novalidate onsubmit="return false">
+      <label for="cat">Что сломалось?</label>
+      <select id="cat"></select>
+      <label for="desc">Опиши поломку</label>
+      <textarea id="desc" rows="3" placeholder="Например: треснул экран, сенсор работает"></textarea>
+      <div class="err" id="e-desc"></div>
+      <p class="lbl">Как удобнее?</p>
+      <div class="ways" id="ways"></div>
+      <label class="check" style="margin-top:16px"><input type="checkbox" id="urgent">Срочно, сегодня</label>
+      <label for="name">Имя</label>
+      <input id="name" placeholder="Айгерим" autocomplete="name">
+      <div class="err" id="e-name"></div>
+      <label for="phone">Телефон</label>
+      <input id="phone" type="tel" placeholder="+7 700 123 45 67" autocomplete="tel">
+      <div class="err" id="e-phone"></div>
+      <div id="addrBox">
+        <label for="addr">Адрес</label>
+        <input id="addr" placeholder="Улица, дом, квартира" autocomplete="street-address">
+        <div class="err" id="e-addr"></div>
+      </div>
+    </form>
+    <div class="summary">
+      <div style="font-size:14px;color:var(--muted)">Примерная стоимость</div>
+      <div class="price" id="total"></div>
+      <div class="row"><span>Ремонт</span><span id="s-rep"></span></div>
+      <div class="row"><span id="s-way-l"></span><span id="s-way"></span></div>
+      <div class="row" id="s-urg-row"><span>Срочность</span><span id="s-urg"></span></div>
+      <p class="note">Точную цену мастер назовёт после осмотра. Без твоего согласия ремонт не начнём.</p>
+      <div class="send">
+        <button class="btn btn-wa" id="wa"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Отправить в WhatsApp</button>
+        <button class="btn btn-tg" id="tg"><i class="ti ti-brand-telegram" aria-hidden="true"></i>Отправить в Telegram</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Почему это удобно</h2>
+  <p class="sub">Чинить вещи должно быть так же просто, как заказать еду.</p>
+  <div class="features">
+    <div class="feat"><i class="ti ti-home" aria-hidden="true"></i><h3>Не нужно никуда ехать</h3><p>Курьер заберёт вещь и привезёт её уже починенной.</p></div>
+    <div class="feat"><i class="ti ti-receipt" aria-hidden="true"></i><h3>Честная цена заранее</h3><p>Ты узнаешь точную цену до ремонта, без сюрпризов.</p></div>
+    <div class="feat"><i class="ti ti-shield-check" aria-hidden="true"></i><h3>Гарантия</h3><p>Если сломается снова по той же причине, починим бесплатно.</p></div>
+    <div class="feat"><i class="ti ti-wallet" aria-hidden="true"></i><h3>Оплата после ремонта</h3><p>Сначала проверяешь работу, потом платишь.</p></div>
+    <div class="feat"><i class="ti ti-user-check" aria-hidden="true"></i><h3>Проверенные мастера</h3><p>Работаем только с мастерами, которых проверили сами.</p></div>
+    <div class="feat"><i class="ti ti-recycle" aria-hidden="true"></i><h3>Чиним, а не выбрасываем</h3><p>Ремонт дешевле новой вещи и лучше для природы.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="masters">
+    <div><h2 style="color:#fff">Ты мастер?</h2><p>Получай заказы без затрат на рекламу. Мы привозим вещи, ты чинишь. Можно работать в своей мастерской или из дома.</p></div>
+    <button class="btn" id="master"><i class="ti ti-hammer" aria-hidden="true"></i>Стать мастером</button>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:780px">
+  <h2>Частые вопросы</h2>
+  <p class="sub">Не нашёл ответ? Напиши нам в WhatsApp.</p>
+  <details><summary>Сколько стоит ремонт?</summary><p>На сайте указаны цены «от». Точную цену мастер назовёт после осмотра, и ремонт начнётся только после твоего согласия.</p></details>
+  <details><summary>Что если вещь нельзя починить?</summary><p>Мы сразу скажем об этом и вернём вещь. За ремонт платить не нужно.</p></details>
+  <details><summary>Сколько времени занимает ремонт?</summary><p>Обычно от одного до трёх дней. Срочный ремонт можно сделать в тот же день.</p></details>
+  <details><summary>Есть ли гарантия?</summary><p>Да. Если вещь снова сломается по той же причине, мастер починит её бесплатно.</p></details>
+  <details><summary>Как оплатить?</summary><p>Картой, переводом или наличными после того, как проверишь работу.</p></details>
+</div></section>
+
+<footer><div class="wrap foot">
+  <div><a href="#" class="logo"><i class="ti ti-tool" aria-hidden="true"></i>Почини</a><p style="margin-top:8px">Ремонт вещей с доставкой, <span class="city"></span></p></div>
+  <div><a id="f-wa" href="#" target="_blank" style="display:flex;align-items:center;gap:6px;color:var(--text);font-weight:700"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Написать нам</a><p style="margin-top:8px">© <span id="year"></span> Почини</p></div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ===== ПОМЕНЯЙ ЭТО ПОД СЕБЯ =====
+const CONFIG = {
+  brand: 'Почини',
+  city: 'Алматы',
+  whatsapp: '77000000000',   // твой номер WhatsApp, только цифры
+  telegram: 'your_username', // твой ник в Telegram без @
+  courier: 1500,             // цена курьера туда и обратно
+  home: 2500,                // цена выезда мастера
+  urgent: 30,                // наценка за срочность, в процентах
+  cats: [                    // [код, название, иконка, цена «от»]
+    ['phone', 'Телефоны', 'ti-device-mobile', 5000],
+    ['laptop', 'Ноутбуки', 'ti-device-laptop', 8000],
+    ['tech', 'Бытовая техника', 'ti-fridge', 7000],
+    ['shoe', 'Обувь', 'ti-shoe', 2000],
+    ['cloth', 'Одежда', 'ti-shirt', 1500],
+    ['furn', 'Мебель', 'ti-armchair', 5000],
+    ['bike', 'Велосипеды и самокаты', 'ti-bike', 3000],
+    ['jew', 'Часы и украшения', 'ti-diamond', 3000],
+    ['plumb', 'Сантехника', 'ti-droplet', 4000],
+    ['elec', 'Электрика', 'ti-bolt', 3000]
+  ]
+};
+// ================================
+
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
+const WAYS = [
+  ['courier', 'Курьер', 'ti-truck-delivery', CONFIG.courier],
+  ['home', 'Мастер на дом', 'ti-home', CONFIG.home],
+  ['self', 'Сам привезу', 'ti-walk', 0]
+];
+let way = 'courier';
+
+document.querySelectorAll('.city').forEach(e => e.textContent = CONFIG.city);
+$('year').textContent = new Date().getFullYear();
+$('f-wa').href = 'https://wa.me/' + CONFIG.whatsapp;
+$('cats').innerHTML = CONFIG.cats.map(([k, n, i, p]) =>
+  `<button class="cat" data-k="${k}"><i class="ti ${i}" aria-hidden="true"></i><b>${n}</b><small>от ${fmt(p)}</small></button>`).join('');
+$('cat').innerHTML = CONFIG.cats.map(([k, n]) => `<option value="${k}">${n}</option>`).join('') + '<option value="other">Другое</option>';
+
+function drawWays() {
+  $('ways').innerHTML = WAYS.map(([k, n, i, f]) =>
+    `<button type="button" class="way${way === k ? ' on' : ''}" data-w="${k}"><i class="ti ${i}" aria-hidden="true"></i><b>${n}</b><small>${f ? '+' + fmt(f) : 'бесплатно'}</small></button>`).join('');
+  $('addrBox').style.display = way === 'self' ? 'none' : 'block';
+}
+
+function calc() {
+  const c = CONFIG.cats.find(x => x[0] === $('cat').value);
+  const u = $('urgent').checked;
+  const w = WAYS.find(x => x[0] === way);
+  const rep = c ? c[3] * (u ? 1 + CONFIG.urgent / 100 : 1) : 0;
+  $('s-rep').textContent = c ? 'от ' + fmt(rep) : 'после осмотра';
+  $('s-way-l').textContent = w[1];
+  $('s-way').textContent = w[3] ? '+' + fmt(w[3]) : 'бесплатно';
+  $('s-urg-row').style.display = u ? 'flex' : 'none';
+  $('s-urg').textContent = '+' + CONFIG.urgent + '%';
+  $('total').textContent = c ? 'от ' + fmt(rep + w[3]) : 'после осмотра';
+  return { c, u, w };
+}
+
+function check() {
+  let ok = true;
+  const set = (id, msg) => { $('e-' + id).textContent = msg; if (msg) ok = false; };
+  set('desc', $('desc').value.trim() ? '' : 'Опиши, что случилось');
+  set('name', $('name').value.trim() ? '' : 'Напиши своё имя');
+  set('phone', $('phone').value.replace(/\D/g, '').length >= 10 ? '' : 'Проверь номер телефона');
+  set('addr', way === 'self' || $('addr').value.trim() ? '' : 'Укажи адрес');
+  if (!ok) {
+    const first = document.querySelector('.err:not(:empty)');
+    if (first && first.previousElementSibling) first.previousElementSibling.focus();
+  }
+  return ok;
+}
+
+function message() {
+  const r = calc();
+  return [
+    'Здравствуйте! Заявка на ремонт.',
+    'Что: ' + (r.c ? r.c[1] : 'Другое'),
+    'Поломка: ' + $('desc').value.trim(),
+    'Как: ' + r.w[1] + (r.u ? ', срочно' : ''),
+    'Имя: ' + $('name').value.trim(),
+    'Телефон: ' + $('phone').value.trim(),
+    way !== 'self' ? 'Адрес: ' + $('addr').value.trim() : ''
+  ].filter(Boolean).join('\n');
+}
+
+function toast(text) {
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+$('ways').addEventListener('click', e => {
+  const b = e.target.closest('.way');
+  if (!b) return;
+  way = b.dataset.w; drawWays(); calc();
+});
+$('cats').addEventListener('click', e => {
+  const b = e.target.closest('.cat');
+  if (!b) return;
+  $('cat').value = b.dataset.k; calc();
+  $('order').scrollIntoView({ behavior: 'smooth' });
+});
+['cat', 'urgent'].forEach(id => $(id).addEventListener('change', calc));
+document.querySelectorAll('#form input, #form textarea').forEach(el =>
+  el.addEventListener('input', () => { const e = $('e-' + el.id); if (e) e.textContent = ''; }));
+
+$('wa').addEventListener('click', () => {
+  if (!check()) return;
+  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(message()), '_blank');
+});
+$('tg').addEventListener('click', () => {
+  if (!check()) return;
+  const text = message();
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Текст заявки скопирован. Вставь его в чат.')).catch(() => {});
+  window.open('https://t.me/' + CONFIG.telegram, '_blank');
+});
+$('master').addEventListener('click', () => {
+  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Здравствуйте! Хочу стать мастером в «' + CONFIG.brand + '».'), '_blank');
+});
+
+drawWays();
+calc();
+</script>
+</body>
+</html>
